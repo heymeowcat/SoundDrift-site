@@ -1,0 +1,181 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const title = "Privacy Policy - SoundDrift";
+const description =
+    "Privacy Policy for SoundDrift Android Application and Desktop Client.";
+---
+
+<Layout title={title} description={description}>
+    <main class="privacy-policy">
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">Last updated: December 12, 2025</p>
+
+            <section>
+                <h2>Introduction</h2>
+                <p>
+                    SoundDrift ("we," "our," or "us") is committed to protecting
+                    your privacy. This Privacy Policy explains how your
+                    information is collected, used, and disclosed by SoundDrift.
+                    This Privacy Policy applies to our Android application and
+                    Desktop client (collectively, the "Service").
+                </p>
+            </section>
+
+            <section>
+                <h2>Information Collection and Use</h2>
+                <p>
+                    <strong>We do not collect any personal data.</strong> SoundDrift
+                    is an open-source application designed to stream audio from your
+                    Android device to your computer over your local network.
+                </p>
+                <ul>
+                    <li>
+                        <strong>Local Network Transmission:</strong> All audio data
+                        is transmitted directly between your devices over your local
+                        Wi-Fi or USB network. No audio data is uploaded to any external
+                        servers.
+                    </li>
+                    <li>
+                        <strong>No Analytics:</strong> We do not use third-party analytics
+                        services to track your usage of the application.
+                    </li>
+                    <li>
+                        <strong>No Account Required:</strong> You do not need to create
+                        an account to use SoundDrift.
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Permissions</h2>
+                <p>
+                    To function correctly, the SoundDrift Android app requires
+                    specific permissions:
+                </p>
+                <ul>
+                    <li>
+                        <strong>Record Audio:</strong> Required to capture the system
+                        audio output for streaming. This audio is processed locally
+                        and streamed directly to your connected client. It is never
+                        stored or sent to third parties.
+                    </li>
+                    <li>
+                        <strong>Network Access:</strong> Required to transmit the
+                        audio stream over your local network to the connected computer.
+                    </li>
+                    <li>
+                        <strong>Foreground Service:</strong> Required to keep the
+                        audio streaming active while the app is in the background
+                        or the screen is off.
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Data Security</h2>
+                <p>
+                    Since we do not collect or store your personal data, there
+                    is no risk of your data being breached from our servers. The
+                    security of your audio stream depends on the security of
+                    your local network. We recommend using a secure (WPA2/WPA3)
+                    Wi-Fi network.
+                </p>
+            </section>
+
+            <section>
+                <h2>Changes to This Privacy Policy</h2>
+                <p>
+                    We may update our Privacy Policy from time to time. We will
+                    notify you of any changes by posting the new Privacy Policy
+                    on this page. You are advised to review this Privacy Policy
+                    periodically for any changes.
+                </p>
+            </section>
+
+            <section>
+                <h2>Contact Us</h2>
+                <p>
+                    If you have any questions about this Privacy Policy, please
+                    contact us by visiting our GitHub repository:
+                    <a href="https://github.com/heymeowcat/SoundDrift"
+                        >https://github.com/heymeowcat/SoundDrift</a
+                    >
+                </p>
+            </section>
+        </div>
+    </main>
+</Layout>
+
+<style>
+    .privacy-policy {
+        padding: 120px 0 80px;
+        min-height: 100vh;
+        background: var(--color-bg);
+        color: var(--color-text);
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .last-updated {
+        color: var(--color-text-muted);
+        margin-bottom: 48px;
+        font-size: 0.9rem;
+    }
+
+    section {
+        margin-bottom: 40px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--color-text);
+    }
+
+    p,
+    li {
+        color: var(--color-text-muted);
+        line-height: 1.7;
+        margin-bottom: 16px;
+    }
+
+    ul {
+        padding-left: 20px;
+        margin-bottom: 16px;
+    }
+
+    li {
+        margin-bottom: 8px;
+    }
+
+    strong {
+        color: var(--color-text);
+        font-weight: 600;
+    }
+
+    a {
+        color: var(--color-primary);
+        text-decoration: underline;
+    }
+
+    a:hover {
+        color: var(--color-primary-dark);
+    }
+</style>
