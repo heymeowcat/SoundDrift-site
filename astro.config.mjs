@@ -1,11 +1,17 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
+import sitemap from '@astrojs/sitemap';
+
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://sounddrift.app',
+  site: 'https://heymeowcat.is-a.dev',
+  base: '/SoundDrift-site',
   compressHTML: true,
+
   build: {
     inlineStylesheets: 'auto'
-  }
+  },
+
+  integrations: [sitemap()]
 });
