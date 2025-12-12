@@ -1,0 +1,211 @@
+---
+const steps = [
+    {
+        number: "01",
+        title: "Install the Android App",
+        description:
+            "Download SoundDrift from the Play Store and install it on your Android device.",
+        icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>`,
+    },
+    {
+        number: "02",
+        title: "Download the Desktop Player",
+        description:
+            "Get the SoundDrift Player for Windows, macOS, or Linux from our releases page.",
+        icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>`,
+    },
+    {
+        number: "03",
+        title: "Start Streaming",
+        description:
+            "Tap 'Start Streaming' on your phone. The desktop app will automatically discover and connect.",
+        icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
+    },
+    {
+        number: "04",
+        title: "Enjoy Your Audio",
+        description:
+            "Your Android audio now plays through your computer speakers. It's that simple!",
+        icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+    },
+];
+---
+
+<section id="how-it-works" class="how-it-works">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">How It Works</span>
+            <h2>
+                Get started in<br /><span class="gradient-text"
+                    >just a few steps</span>
+            </h2>
+            <p>
+                Setting up SoundDrift is quick and easy. Follow these simple
+                steps to start streaming.
+            </p>
+        </div>
+
+        <div class="steps">
+            {
+                steps.map((step, index) => (
+                    <div
+                        class="step"
+                        style={`animation-delay: ${index * 0.15}s`}
+                    >
+                        <div class="step-number">{step.number}</div>
+                        <div class="step-icon" set:html={step.icon} />
+                        <div class="step-content">
+                            <h3>{step.title}</h3>
+                            <p>{step.description}</p>
+                        </div>
+                        {index < steps.length - 1 && (
+                            <div class="step-connector" />
+                        )}
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .how-it-works {
+        padding: 120px 0;
+        background: var(--color-bg);
+    }
+
+    .section-header {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto 80px;
+    }
+
+    .section-tag {
+        display: inline-block;
+        padding: 6px 14px;
+        background: rgba(6, 182, 212, 0.1);
+        border: 1px solid rgba(6, 182, 212, 0.3);
+        border-radius: 100px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-secondary);
+        margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 16px;
+    }
+
+    .section-header p {
+        color: var(--color-text-muted);
+        font-size: 1.125rem;
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        position: relative;
+    }
+
+    .step {
+        position: relative;
+        text-align: center;
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
+    }
+
+    .step-number {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 4rem;
+        font-weight: 800;
+        color: rgba(99, 102, 241, 0.1);
+        z-index: 0;
+        line-height: 1;
+    }
+
+    .step-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 80px;
+        background: var(--color-bg-card);
+        border: 2px solid var(--color-border);
+        border-radius: 20px;
+        margin: 0 auto 24px;
+        color: var(--color-primary);
+        position: relative;
+        z-index: 1;
+        transition: all 0.3s ease;
+    }
+
+    .step:hover .step-icon {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+        transform: translateY(-4px);
+    }
+
+    .step-content h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .step-content p {
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+        line-height: 1.6;
+    }
+
+    .step-connector {
+        display: none;
+    }
+
+    @media (min-width: 769px) {
+        .step-connector {
+            display: block;
+            position: absolute;
+            top: 40px;
+            right: -12px;
+            width: calc(100% - 80px);
+            height: 2px;
+            background: linear-gradient(
+                90deg,
+                var(--color-border),
+                var(--color-primary),
+                var(--color-border)
+            );
+            z-index: 0;
+            transform: translateX(50%);
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .steps {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .step-connector {
+            display: none;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .how-it-works {
+            padding: 80px 0;
+        }
+
+        .steps {
+            grid-template-columns: 1fr;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    }
+</style>

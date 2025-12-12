@@ -1,0 +1,219 @@
+---
+import logo from "../assets/logo.png";
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img
+                        src={logo.src}
+                        alt="SoundDrift Logo"
+                        width="32"
+                        height="auto"
+                    />
+                    <span>SoundDrift</span>
+                </div>
+                <p>
+                    Stream audio from your Android device to your computer.
+                    Free, open source, and easy to use.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How it Works</a>
+                    <a href="#download">Download</a>
+                </div>
+                <div class="link-group">
+                    <h4>Resources</h4>
+                    <a
+                        href="https://github.com/heymeowcat/SoundDrift"
+                        target="_blank"
+                        rel="noopener">Android Source</a
+                    >
+                    <a
+                        href="https://github.com/heymeowcat/SoundDriftPlayer"
+                        target="_blank"
+                        rel="noopener">Desktop Source</a
+                    >
+                    <a
+                        href="https://github.com/heymeowcat/SoundDriftPlayer/releases"
+                        target="_blank"
+                        rel="noopener">Releases</a
+                    >
+                </div>
+                <div class="link-group">
+                    <h4>Community</h4>
+                    <a
+                        href="https://github.com/heymeowcat/SoundDrift/issues"
+                        target="_blank"
+                        rel="noopener">Report a Bug</a
+                    >
+                    <a
+                        href="https://github.com/heymeowcat/SoundDrift/discussions"
+                        target="_blank"
+                        rel="noopener">Discussions</a
+                    >
+                    <a
+                        href="https://github.com/heymeowcat"
+                        target="_blank"
+                        rel="noopener">GitHub Profile</a
+                    >
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; {currentYear} SoundDrift. Made with ❤️ by <a
+                    href="https://github.com/heymeowcat"
+                    target="_blank"
+                    rel="noopener">heymeowcat</a
+                >
+            </p>
+            <div class="footer-social">
+                <a
+                    href="https://github.com/heymeowcat"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="GitHub"
+                >
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        ><path
+                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                        ></path></svg
+                    >
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        padding: 80px 0 40px;
+        background: var(--color-bg);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .footer-content {
+        display: grid;
+        grid-template-columns: 1.5fr 2fr;
+        gap: 60px;
+        margin-bottom: 60px;
+    }
+
+    .footer-brand .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+        color: var(--color-text-muted);
+        max-width: 280px;
+        line-height: 1.7;
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+
+    .link-group h4 {
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-text-muted);
+        margin-bottom: 20px;
+    }
+
+    .link-group a {
+        display: block;
+        color: var(--color-text);
+        padding: 8px 0;
+        font-size: 0.9375rem;
+        transition: color 0.2s;
+    }
+
+    .link-group a:hover {
+        color: var(--color-primary);
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 40px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .footer-bottom p {
+        color: var(--color-text-muted);
+        font-size: 0.875rem;
+    }
+
+    .footer-bottom a {
+        color: var(--color-primary);
+    }
+
+    .footer-social {
+        display: flex;
+        gap: 16px;
+    }
+
+    .footer-social a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: var(--color-bg-card);
+        border: 1px solid var(--color-border);
+        border-radius: 10px;
+        color: var(--color-text-muted);
+        transition: all 0.2s;
+    }
+
+    .footer-social a:hover {
+        color: var(--color-primary);
+        border-color: var(--color-primary);
+    }
+
+    @media (max-width: 768px) {
+        .footer-content {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .footer-links {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .footer-bottom {
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .footer-links {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

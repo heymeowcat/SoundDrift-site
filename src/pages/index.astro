@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Features from "../components/Features.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Download from "../components/Download.astro";
+import Footer from "../components/Footer.astro";
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "SoftwareApplication",
+	name: "SoundDrift",
+	operatingSystem: "Android, Windows, macOS, Linux",
+	applicationCategory: "MultimediaApplication",
+	offers: {
+		"@type": "Offer",
+		price: "0",
+		priceCurrency: "USD",
+	},
+	description:
+		"Stream audio from your Android device to your computer in real-time. Perfect for gaming, music, and more.",
+	softwareVersion: "1.1.0",
+	author: {
+		"@type": "Person",
+		name: "heymeowcat",
+	},
+};
+---
+
+<Layout
+	title="SoundDrift - Stream Android Audio to Your Computer"
+	description="Stream high-quality audio from your Android device to Windows, macOS, or Linux. Auto-discovery, low latency, and completely free."
+	structuredData={structuredData}
+>
+	<Hero />
+	<Features />
+	<HowItWorks />
+	<Download />
+	<Footer />
+</Layout>
